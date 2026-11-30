@@ -54,7 +54,7 @@
 .hero-photo-inner{position:relative;z-index:2;width:100%}
 .hero-photo .h1{max-width:13em}
 .hero-photo .subline-p{max-width:32rem;color:#efe8f1}
-#notify{position:relative}
+#notify{position:relative} .notify-cta{display:flex;align-items:center} .notify-cta .form-note a{color:var(--purple);text-decoration:underline}
 .form-note{position:absolute;left:0;top:calc(100% + .35rem);font-size:.8rem;color:var(--plum-muted);white-space:nowrap}
 @media (max-width:720px){.form-note{position:static;flex-basis:100%;white-space:normal}}
 @media (max-width:720px){.hero-photo::before{background:rgba(53,23,63,.82)}}
@@ -427,6 +427,8 @@ footer ul a:hover{color:var(--white)}
   .launch .wrap{grid-template-columns:minmax(0,1fr)}
   .launch input{width:100%}
   .launch form .btn{width:100%}
+  .notify-cta{flex-wrap:wrap;gap:.6rem}
+  .notify-cta .btn{width:100%}
   .logo svg{height:36px}
   .axis{font-size:.75rem}
   .count{gap:.75rem}
@@ -478,13 +480,10 @@ footer ul a:hover{color:var(--white)}
         <div><b id="c-h">00</b><span>Hours</span></div>
         <div><b id="c-m">00</b><span>Minutes</span></div>
       </div>
-      <form id="notify" novalidate>
-        <label for="n-email">Email</label>
-        <input id="n-email" type="email" autocomplete="email" placeholder="Your email for launch news">
-        <button class="btn purple sm" type="submit">Notify me</button>
-        <p class="form-note">Launch news only. Unsubscribe anytime.</p>
-      </form>
-      <p class="form-msg" id="notify-msg" aria-live="polite"></p>
+      <div id="notify" class="notify-cta">
+        <a class="btn purple sm" href="mailto:hello@constellating.life?subject=Notify%20me%20when%20Constellating%20Life%20opens">Get in touch</a>
+        <p class="form-note">Or email <a href="mailto:hello@constellating.life">hello@constellating.life</a></p>
+      </div>
     </div>
   </section>
 
@@ -773,7 +772,6 @@ function preview(formId,inputId,msgId,ok){
     m.textContent=/^\S+@\S+\.\S+$/.test(v)?ok:'Enter a valid email address.';
   });
 }
-preview('notify','n-email','notify-msg','Design preview: on the live site this adds you to the launch list.');
 
 /* Legal views: #privacy #terms #cookies #accessibility replace the page body */
 (function(){
@@ -790,7 +788,7 @@ preview('notify','n-email','notify-msg','Design preview: on the live site this a
 
 /* Copy email */
 (function(){
-  var b=document.getElementById('copy-mail'), m=document.getElementById('mail');
+  var b=document.getElementById('copy-mail'), m=document.getElementById('mail'); if(!b||!m)return;
   b.addEventListener('click',function(){
     function done(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1800)}
     function sel(){var r=document.createRange();r.selectNodeContents(m);var s=getSelection();s.removeAllRanges();s.addRange(r)}
